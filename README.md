@@ -35,7 +35,7 @@
 4. Build and run on a device.
 
 Notes:
-- Current implementation demonstrates the full pipeline (JNI -> RGBA -> OpenGL) using a synthetic frame. Hooking actual camera YUV frames via `ImageReader` is the next incremental step if time permits.
+- Current implementation demonstrates the full pipeline (JNI -> RGBA -> OpenGL) using actual camera frames. If OpenCV is not provided, a fallback test pattern path exists in native code.
 
 ### Web Viewer
 1. Install deps (already vendored typescript):
@@ -43,8 +43,11 @@ Notes:
    - `npm run build`
 2. Open `web/index.html` in a browser (served via your preferred static server) to view the dummy frame and stats.
 
+## Usage Guide
+For step-by-step instructions, see `USAGE.md`.
+
 ## Architecture Overview
-- Java (Android): `MainActivity` owns UI and a render loop feeding `GLFrameView` with RGBA buffers produced via JNI.
+- Java (Android): `MainActivity` owns UI and a render loop feeding `GLFrameView` with RGBA buffers produced via JNI. Camera frames are captured using `ImageReader` (YUV_420_888) and passed to native.
 - JNI (C++): `native-lib.cpp` exposes `nativeProcessYuvToRgba` and `nativeSetUseCanny`.
 - OpenCV: If `OPENCV_ANDROID_SDK` is defined, CMake imports `libopencv_java4.so` and includes headers; processing uses Canny/Grayscale in OpenCV.
 - OpenGL: `GLFrameView` + `GLFrameRenderer` manage shader program and a 2D texture, updated per frame.
