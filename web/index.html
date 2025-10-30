@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Edge Viewer</title>
+  <style>
+    body { margin:0; font-family: sans-serif; background:#111; color:#eee; }
+    #hud { position:fixed; top:0; left:0; right:0; padding:8px 12px; background:rgba(0,0,0,0.5); }
+    #container { display:flex; align-items:center; justify-content:center; height:100vh; }
+    img { max-width:90vw; max-height:80vh; border:1px solid #333; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <span id="stats">FPS: --  Res: --x--</span>
+  </div>
+  <div id="container">
+    <img id="frame" alt="Processed Frame" />
+  </div>
+  <script src="dist/main.js"></script>
+</body>
+</html>

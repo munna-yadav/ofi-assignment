@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . -w"
+  },
   "dependencies": {
     "typescript": "^5.9.3"
   }
