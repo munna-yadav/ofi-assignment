@@ -1,0 +1,47 @@
+# Build outputs
+build/
+dist/
+*.class
+*.dex
+*.apk
+*.ap_
+*.aab
+
+# Android Studio / Gradle
+.gradle/
+local.properties
+*.iml
+.idea/
+*.ipr
+*.iws
+*.swp
+*.swo
+
+# Node / TypeScript / Web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Compiled output
+*.js.map
+*.d.ts.map
+*.js
+*.d.ts
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
